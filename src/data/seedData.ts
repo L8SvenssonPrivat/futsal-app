@@ -112,7 +112,8 @@ export const seedData: AppData = {
           "coaches": [
             "Nina",
             "Jonas"
-          ]
+          ],
+          "played": []
         },
         {
           "id": "m2",
@@ -136,7 +137,8 @@ export const seedData: AppData = {
           "coaches": [
             "Peter",
             "Mattias"
-          ]
+          ],
+          "played": []
         }
       ]
     },
@@ -167,7 +169,8 @@ export const seedData: AppData = {
           "coaches": [
             "Peter",
             "Nina"
-          ]
+          ],
+          "played": []
         },
         {
           "id": "m4",
@@ -189,7 +192,8 @@ export const seedData: AppData = {
             "p20",
             "p18"
           ],
-          "coaches": []
+          "coaches": [],
+          "played": []
         }
       ]
     },
@@ -215,7 +219,8 @@ export const seedData: AppData = {
             "p9",
             "p10"
           ],
-          "coaches": []
+          "coaches": [],
+          "played": []
         },
         {
           "id": "m6",
@@ -240,7 +245,8 @@ export const seedData: AppData = {
           "coaches": [
             "Lotta",
             "Nina"
-          ]
+          ],
+          "played": []
         }
       ]
     },
@@ -272,7 +278,8 @@ export const seedData: AppData = {
             "Nina",
             "Jonas",
             "Peter"
-          ]
+          ],
+          "played": []
         },
         {
           "id": "m8",
@@ -298,7 +305,8 @@ export const seedData: AppData = {
             "Nina",
             "Jonas",
             "Peter"
-          ]
+          ],
+          "played": []
         }
       ]
     },
@@ -330,7 +338,8 @@ export const seedData: AppData = {
             "Nina",
             "Jonas",
             "Peter"
-          ]
+          ],
+          "played": []
         },
         {
           "id": "m10",
@@ -356,7 +365,8 @@ export const seedData: AppData = {
             "Nina",
             "Jonas",
             "Peter"
-          ]
+          ],
+          "played": []
         }
       ]
     },
@@ -388,7 +398,8 @@ export const seedData: AppData = {
             "Nina",
             "Jonas",
             "Peter"
-          ]
+          ],
+          "played": []
         },
         {
           "id": "m12",
@@ -414,7 +425,8 @@ export const seedData: AppData = {
             "Nina",
             "Jonas",
             "Peter"
-          ]
+          ],
+          "played": []
         }
       ]
     }

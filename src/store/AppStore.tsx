@@ -38,7 +38,18 @@ function nextId(prefix: string) {
 }
 
 function emptyMatch(): MatchInfo {
-  return { id: nextId('m'), day: '', date: '', time: '', homeTeam: '', awayTeam: '', venue: '', squad: [], coaches: [] }
+  return { id: nextId('m'), day: '', date: '', time: '', homeTeam: '', awayTeam: '', venue: '', squad: [], played: [], coaches: [] }
+}
+
+// Defends against data saved before the `played` field existed.
+function normalizeAppData(raw: AppData): AppData {
+  return {
+    ...raw,
+    weeks: raw.weeks.map((week) => ({
+      ...week,
+      matches: week.matches.map((match) => ({ ...match, played: match.played ?? [] })),
+    })),
+  }
 }
 
 export function AppStoreProvider({ children }: { children: ReactNode }) {
@@ -83,14 +94,14 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       .then(({ data: row, error }) => {
         if (cancelled) return
         if (error) setLoadError(error.message)
-        else setData((row?.data as AppData) ?? { players: [], weeks: [] })
+        else setData(normalizeAppData((row?.data as AppData) ?? { players: [], weeks: [] }))
         setLoading(false)
       })
 
     const channel = client
       .channel('app_state_changes')
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'app_state', filter: 'id=eq.1' }, (payload) => {
-        setData(payload.new.data as AppData)
+        setData(normalizeAppData(payload.new.data as AppData))
       })
       .subscribe()
 

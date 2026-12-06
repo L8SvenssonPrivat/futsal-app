@@ -11,6 +11,11 @@ export function MatchEditor({ weekId, match }: { weekId: string; match: MatchInf
     updateMatch(weekId, match.id, { squad: next })
   }
 
+  const togglePlayedPlayer = (playerId: string) => {
+    const next = match.played.includes(playerId) ? match.played.filter((id) => id !== playerId) : [...match.played, playerId]
+    updateMatch(weekId, match.id, { played: next })
+  }
+
   const toggleCoach = (name: string) => {
     const next = match.coaches.includes(name) ? match.coaches.filter((c) => c !== name) : [...match.coaches, name]
     updateMatch(weekId, match.id, { coaches: next })
@@ -38,7 +43,7 @@ export function MatchEditor({ weekId, match }: { weekId: string; match: MatchInf
       </div>
 
       <div className="mt-3">
-        <p className="mb-1 text-xs font-medium uppercase text-slate-500">Squad ({match.squad.length})</p>
+        <p className="mb-1 text-xs font-medium uppercase text-slate-500">Called up ({match.squad.length})</p>
         <div className="flex flex-wrap gap-1">
           {sortedPlayers.map((player) => (
             <button
@@ -46,7 +51,25 @@ export function MatchEditor({ weekId, match }: { weekId: string; match: MatchInf
               type="button"
               onClick={() => toggleSquadPlayer(player.id)}
               className={`rounded-full px-2 py-1 text-xs ${
-                match.squad.includes(player.id) ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                match.squad.includes(player.id) ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              {player.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-3">
+        <p className="mb-1 text-xs font-medium uppercase text-slate-500">Played ({match.played.length})</p>
+        <div className="flex flex-wrap gap-1">
+          {sortedPlayers.map((player) => (
+            <button
+              key={player.id}
+              type="button"
+              onClick={() => togglePlayedPlayer(player.id)}
+              className={`rounded-full px-2 py-1 text-xs ${
+                match.played.includes(player.id) ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
               }`}
             >
               {player.name}

@@ -16,6 +16,8 @@ export interface MatchInfo {
   altVenue?: string
   /** Player ids called up for this match. */
   squad: string[]
+  /** Player ids who actually played in this match. */
+  played: string[]
   /** Names from COACH_NAMES picked for this match. */
   coaches: string[]
 }

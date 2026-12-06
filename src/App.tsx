@@ -6,12 +6,13 @@ import { SummaryTable } from './components/SummaryTable'
 import { ImportExportBar } from './components/ImportExportBar'
 import { LoginScreen, SignOutButton } from './components/LoginGate'
 
-type Tab = 'weeks' | 'players' | 'summary'
+type Tab = 'weeks' | 'players' | 'summary' | 'played-summary'
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'weeks', label: 'Weeks & matches' },
   { id: 'players', label: 'Players' },
   { id: 'summary', label: 'Call-up summary' },
+  { id: 'played-summary', label: 'Played summary' },
 ]
 
 function SaveButton() {
@@ -74,7 +75,8 @@ function AppShell() {
       <main>
         {tab === 'weeks' && <WeekList />}
         {tab === 'players' && <PlayerManager />}
-        {tab === 'summary' && <SummaryTable />}
+        {tab === 'summary' && <SummaryTable field="squad" countLabel="Call-ups" />}
+        {tab === 'played-summary' && <SummaryTable field="played" countLabel="Played" />}
       </main>
     </div>
   )

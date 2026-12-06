@@ -108,11 +108,11 @@ export function parseMatchkallelserRows(rows: unknown[][]): AppData {
     const matches: MatchInfo[] = []
     if (title1) {
       matchCounter += 1
-      matches.push({ id: `m${matchCounter}`, ...title1, venue: venue1, ...side1 })
+      matches.push({ id: `m${matchCounter}`, ...title1, venue: venue1, ...side1, played: [] })
     }
     if (title2) {
       matchCounter += 1
-      matches.push({ id: `m${matchCounter}`, ...title2, venue: venue2, ...side2 })
+      matches.push({ id: `m${matchCounter}`, ...title2, venue: venue2, ...side2, played: [] })
     }
 
     weeks.push({ id: `w${weekCounter}`, label: weekHeader, matches })
